@@ -1,0 +1,32 @@
+[project]
+name = "scopeward"
+version = "0.1.0"
+description = "Scope-first security auditing: drive open-source scanners over MCP and turn their output into client-ready reports."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Flologix" }]
+keywords = ["security", "pentest", "mcp", "zap", "nuclei", "semgrep", "trivy", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "jinja2>=3.1",
+  "pyyaml>=6",
+  "mcp>=1.10,<2",
+]
+
+[project.scripts]
+scopeward = "scopeward.cli:main"
+scopeward-mcp = "scopeward.mcp_server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

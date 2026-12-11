@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "semgrep": {
+      "type": "stdio",
+      "command": "semgrep",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    },
+    "trivy": {
+      "type": "stdio",
+      "command": "trivy",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    },
+    "scopeward": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "scopeward-mcp"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# {{ engagement }}: Security Assessment Report
+
+{% if client %}Prepared for **{{ client }}** · {% endif %}Generated {{ generated }} · Scopeward {{ version }}
+
+## Summary
+
+**{{ findings | length }}** distinct findings (merged from {{ raw_count }} raw scanner results).
+
+| Severity | Count |
+|---|---:|
+{% for s in SEVERITY_ORDER %}
+| {{ s | capitalize }} | {{ severity_counts[s] }} |
+{% endfor %}
+{% if out_of_scope %}
+
+> {{ out_of_scope }} web finding locations on hosts outside the authorized scope were excluded.
+{% endif %}
+
+## Findings
+{% for f in findings %}
+
+### [{{ f.severity | upper }}] {{ f.title }}
+
+`{{ f.id }}` · {{ CATEGORY_LABELS[f.category] }} · {{ f.source }}: `{{ f.rule }}`{% if f.cwe %} · {{ f.cwe | join(", ") }}{% endif %}{% if f.owasp %} · OWASP {{ f.owasp | join(", ") }}{% endif %}{% if f.cvss %} · CVSS {{ f.cvss }}{% endif %}
+
+{% if f.description %}
+{{ f.description | truncate(800) }}
+
+{% endif %}
+**Affected ({{ f.locations | length }}):**
+{% for loc in f.locations[:10] %}
+- `{{ loc }}`
+{% endfor %}
+{% if f.locations | length > 10 %}
+- … and {{ f.locations | length - 10 }} more
+{% endif %}
+{% if f.remediation %}
+
+**Remediation:** {{ f.remediation | truncate(800) }}
+{% endif %}
+{% endfor %}

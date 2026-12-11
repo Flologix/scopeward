@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="referrer" content="no-referrer">
+<title>{{ engagement }} · Security Report</title>
+<style>
+  :root {
+    --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --bg: #ffffff; --panel: #f8fafc;
+    --brand: #0e7490; --brand-soft: #ccfbf1;
+    --critical: #7f1d1d; --high: #dc2626; --medium: #d97706; --low: #2563eb; --info: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  code, .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  a { color: var(--brand); }
+  .locs a { word-break: break-all; }
+
+  .cover { background: #0b1220; color: #f1f5f9; padding: 40px 24px 36px; }
+  .cover-inner { max-width: 912px; margin: 0 auto; display: flex; gap: 24px; align-items: center; }
+  .cover svg { width: 84px; height: 84px; flex: none; }
+  .cover .kicker { color: #5eead4; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+  .cover h1 { margin: 4px 0 6px; font-size: 30px; }
+  .cover .meta { color: #94a3b8; font-size: 14px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 0 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--panel); }
+  .tile .n { font-size: 30px; font-weight: 800; line-height: 1; }
+  .tile .l { color: var(--muted); font-size: 13px; margin-top: 6px; text-transform: capitalize; }
+  .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); margin: 8px 0 4px; }
+  .bar span { display: block; height: 100%; }
+  .note { background: var(--panel); border-left: 4px solid var(--brand); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .sev { display: inline-block; min-width: 72px; text-align: center; padding: 2px 8px; border-radius: 999px;
+         color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .sev-critical { background: var(--critical); } .sev-high { background: var(--high); }
+  .sev-medium { background: var(--medium); } .sev-low { background: var(--low); } .sev-info { background: var(--info); }
+  .c-critical { color: var(--critical); } .c-high { color: var(--high); } .c-medium { color: var(--medium); }
+  .c-low { color: var(--low); } .c-info { color: var(--info); }
+
+  .finding { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; break-inside: avoid; }
+  .finding > summary, .finding > .head { list-style: none; cursor: pointer; padding: 14px 18px;
+         display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .finding > summary::-webkit-details-marker { display: none; }
+  .finding .title { font-weight: 700; font-size: 16px; flex: 1 1 320px; }
+  .finding .id { color: var(--muted); }
+  .finding .body { padding: 0 18px 16px; border-top: 1px solid var(--line); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .tag { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; font-size: 12px; color: var(--muted); }
+  .finding h4 { margin: 14px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .finding p { margin: 4px 0; white-space: pre-line; }
+  .locs { margin: 4px 0; padding-left: 18px; }
+  .locs li { word-break: break-all; }
+  .evidence { background: #0b1220; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  @media (max-width: 640px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    main { padding: 0 16px 48px; }
+    .cover-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    body { font-size: 12px; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sev, .bar span, .evidence { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    details.finding { display: block; }
+    details.finding > .body { display: block !important; }
+    h2 { break-after: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="cover-inner">
+    {{ logo | safe }}
+    <div>
+      <div class="kicker">Security assessment report</div>
+      <h1>{{ engagement }}</h1>
+      <div class="meta">
+        {% if client %}Prepared for {{ client }} · {% endif %}Generated {{ generated }} · Scopeward {{ version }}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2>Executive summary</h2>
+  {% set total = findings | length %}
+  <p>
+    This assessment produced <strong>{{ total }}</strong> distinct finding{{ "" if total == 1 else "s" }}
+    (merged from {{ raw_count }} raw scanner results){% if min_severity != "info" %}, showing severity {{ min_severity }} and above{% endif %}.
+    {% if severity_counts.critical or severity_counts.high %}
+      <strong class="c-high">{{ severity_counts.critical + severity_counts.high }} critical or high severity issue{{ "" if (severity_counts.critical + severity_counts.high) == 1 else "s" }}</strong>
+      should be fixed first.
+    {% else %}
+      No critical or high severity issues were found.
+    {% endif %}
+  </p>
+
+  <div class="tiles">
+    {% for s in SEVERITY_ORDER %}
+    <div class="tile"><div class="n c-{{ s }}">{{ severity_counts[s] }}</div><div class="l">{{ s }}</div></div>
+    {% endfor %}
+  </div>
+  {% if total %}
+  <div class="bar" role="img" aria-label="Findings by severity">
+    {% for s in SEVERITY_ORDER %}{% if severity_counts[s] %}
+    <span class="sev-{{ s }}" style="width: {{ (severity_counts[s] / total * 100) | round(2) }}%" title="{{ s }}: {{ severity_counts[s] }}"></span>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  <table style="margin-top: 24px">
+    <thead><tr><th>Area</th><th class="num">Findings</th></tr></thead>
+    <tbody>
+    {% for cat, label in CATEGORY_LABELS.items() %}{% if category_counts[cat] %}
+      <tr><td>{{ label }}</td><td class="num">{{ category_counts[cat] }}</td></tr>
+    {% endif %}{% endfor %}
+    </tbody>
+  </table>
+
+  {% set top = findings | selectattr("severity", "in", ["critical", "high"]) | list %}
+  {% if top %}
+  <h3>Top priorities</h3>
+  <table>
+    <thead><tr><th>Severity</th><th>Finding</th><th class="num">Locations</th></tr></thead>
+    <tbody>
+    {% for f in top[:10] %}
+      <tr><td><span class="sev sev-{{ f.severity }}">{{ f.severity }}</span></td>
+          <td><a href="#{{ f.id }}">{{ f.title }}</a></td><td class="num">{{ f.locations | length }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <h2>Scope</h2>
+  {% if scope.hosts or scope.cidrs %}
+  <table>
+    <thead><tr><th>Type</th><th>Authorized targets</th></tr></thead>
+    <tbody>
+      {% if scope.hosts %}<tr><td>Hosts</td><td class="mono">{{ scope.hosts | join(", ") }}</td></tr>{% endif %}
+      {% if scope.cidrs %}<tr><td>IP ranges</td><td class="mono">{{ scope.cidrs | join(", ") }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="note">No scope file was provided, so no out-of-scope filtering was applied.</p>
+  {% endif %}
+  {% if out_of_scope %}
+  <p class="note">{{ out_of_scope }} web finding location{{ "" if out_of_scope == 1 else "s" }} on hosts outside the authorized scope
+    (for example third-party resources the scanner encountered) {{ "was" if out_of_scope == 1 else "were" }} excluded from this report.</p>
+  {% endif %}
+
+  <h2>Findings</h2>
+  {% if not findings %}<p>No findings.</p>{% endif %}
+  {% for f in findings %}
+  {% set open = f.severity in ["critical", "high", "medium"] %}
+  <details class="finding" id="{{ f.id }}"{% if open %} open{% endif %}>
+    <summary>
+      <span class="sev sev-{{ f.severity }}">{{ f.severity }}</span>
+      <span class="title">{{ f.title }}</span>
+      <span class="id mono">{{ f.id }}</span>
+    </summary>
+    <div class="body">
+      <div class="tags">
+        <span class="tag">{{ CATEGORY_LABELS[f.category] }}</span>
+        <span class="tag">{{ f.source }}: {{ f.rule }}</span>
+        {% for c in f.cwe %}<span class="tag">{{ c }}</span>{% endfor %}
+        {% for o in f.owasp %}<span class="tag">OWASP {{ o }}</span>{% endfor %}
+        {% if f.cvss %}<span class="tag">CVSS {{ f.cvss }}</span>{% endif %}
+      </div>
+      {% if f.description %}<h4>Description</h4><p>{{ f.description | truncate(1500) }}</p>{% endif %}
+      <h4>Affected ({{ f.locations | length }})</h4>
+      <ul class="locs mono">
+        {% for loc in f.locations[:15] %}<li>{{ loc }}</li>{% endfor %}
+        {% if f.locations | length > 15 %}<li>… and {{ f.locations | length - 15 }} more</li>{% endif %}
+      </ul>
+      {% if f.evidence %}<h4>Evidence</h4><pre class="evidence mono">{{ f.evidence[:3] | join("\n") | truncate(800) }}</pre>{% endif %}
+      {% if f.remediation %}<h4>Remediation</h4><p>{{ f.remediation | truncate(1500) }}</p>{% endif %}
+      {% if f.references %}<h4>References</h4>
+      <ul class="locs">{% for r in f.references[:5] %}<li><a href="{{ r }}">{{ r }}</a></li>{% endfor %}</ul>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+
+  <h2>Methodology</h2>
+  <p>Automated testing with open-source scanners, normalized and de-duplicated by Scopeward.
+     Automated results can contain false positives and do not replace manual testing; each finding should be verified before remediation is prioritized.</p>
+  <table>
+    <thead><tr><th>Scanner</th><th>Purpose</th><th class="num">Findings</th></tr></thead>
+    <tbody>
+    {% set purposes = {"zap": "Dynamic web application scanning (OWASP ZAP)", "nuclei": "Template-based vulnerability and exposure checks",
+                       "semgrep": "Static source code analysis", "trivy": "Dependency CVEs and hardcoded secrets"} %}
+    {% for src, n in source_counts | dictsort %}
+      <tr><td>{{ src }}</td><td>{{ purposes.get(src, "") }}</td><td class="num">{{ n }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <footer>
+    Generated by <strong>Scopeward</strong> {{ version }}, open-source scope-first security auditing.
+    This report is confidential and intended only for the client named above.
+  </footer>
+</main>
+</body>
+</html>

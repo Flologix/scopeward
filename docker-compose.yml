@@ -1,0 +1,24 @@
+services:
+  # Intentionally vulnerable practice target. Bound to localhost only.
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports:
+      - "127.0.0.1:3001:3000"
+    restart: unless-stopped
+
+  # ZAP daemon with the official MCP Integration add-on.
+  # Host networking because the MCP listener binds to the container's localhost;
+  # this way it is reachable from this machine only, never from the LAN.
+  zap:
+    image: zaproxy/zap-stable
+    network_mode: host
+    restart: unless-stopped
+    command: >
+      zap.sh -daemon -host 127.0.0.1 -port 8090
+      -addoninstall mcp
+      -config api.key=${ZAP_API_KEY}
+      -config mcp.enabled=true
+      -config mcp.port=8282
+      -config mcp.securityKeyEnabled=true
+      -config mcp.securityKey=${ZAP_MCP_KEY}
+      -config mcp.secureOnly=false

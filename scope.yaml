@@ -1,0 +1,12 @@
+# Targets you are authorized to test. Scanners wired through this project
+# refuse anything not listed here. Add a client's hosts only with a signed
+# rules-of-engagement / authorization letter on file.
+#
+# hosts:  exact hostnames, or "*.example.com" for subdomains
+# cidrs:  IP ranges
+engagement: local-lab
+hosts:
+  - localhost
+  - 127.0.0.1
+cidrs:
+  - 127.0.0.0/8

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Scopeward: scope-first security auditing">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#0F2A33"/>
+    </linearGradient>
+    <linearGradient id="sw-shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#5EEAD4" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <!-- faint range rings behind the logo -->
+  <g fill="none" stroke="#5EEAD4" stroke-opacity="0.08" stroke-width="2">
+    <circle cx="200" cy="160" r="150"/>
+    <circle cx="200" cy="160" r="220"/>
+  </g>
+
+  <!-- logo, scaled from the 256px mark -->
+  <g transform="translate(88 48) scale(0.875)">
+    <path d="M128 14 L222 48 V120 C222 178 182 222 128 242 C74 222 34 178 34 120 V48 Z"
+          fill="#0B1220" stroke="url(#sw-shield)" stroke-width="12" stroke-linejoin="round"/>
+    <g fill="none" stroke="#5EEAD4" stroke-linecap="round">
+      <circle cx="128" cy="124" r="56" stroke-width="10"/>
+      <circle cx="128" cy="124" r="26" stroke-width="6" opacity="0.55"/>
+      <line x1="128" y1="54"  x2="128" y2="84"  stroke-width="10"/>
+      <line x1="128" y1="164" x2="128" y2="194" stroke-width="10"/>
+      <line x1="58"  y1="124" x2="88"  y2="124" stroke-width="10"/>
+      <line x1="168" y1="124" x2="198" y2="124" stroke-width="10"/>
+    </g>
+    <circle cx="128" cy="124" r="9" fill="#F59E0B"/>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="380" y="150" font-size="88" font-weight="800" fill="#F1F5F9" letter-spacing="-2">Scope<tspan fill="#5EEAD4">ward</tspan></text>
+    <text x="384" y="200" font-size="28" font-weight="500" fill="#94A3B8">Scope-first security auditing for web &amp; desktop apps</text>
+    <g font-size="20" font-weight="600" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">
+      <rect x="384" y="228" width="88" height="36" rx="18" fill="#5EEAD4" fill-opacity="0.12"/>
+      <text x="428" y="252" text-anchor="middle" fill="#5EEAD4">ZAP</text>
+      <rect x="484" y="228" width="112" height="36" rx="18" fill="#5EEAD4" fill-opacity="0.12"/>
+      <text x="540" y="252" text-anchor="middle" fill="#5EEAD4">Nuclei</text>
+      <rect x="608" y="228" width="124" height="36" rx="18" fill="#5EEAD4" fill-opacity="0.12"/>
+      <text x="670" y="252" text-anchor="middle" fill="#5EEAD4">Semgrep</text>
+      <rect x="744" y="228" width="100" height="36" rx="18" fill="#5EEAD4" fill-opacity="0.12"/>
+      <text x="794" y="252" text-anchor="middle" fill="#5EEAD4">Trivy</text>
+      <rect x="856" y="228" width="84" height="36" rx="18" fill="#F59E0B" fill-opacity="0.14"/>
+      <text x="898" y="252" text-anchor="middle" fill="#F59E0B">MCP</text>
+    </g>
+  </g>
+</svg>

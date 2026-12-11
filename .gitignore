@@ -1,0 +1,14 @@
+# secrets and engagement data: never commit client results
+.env
+logs/
+results/
+reports/
+samples/
+lab/
+
+# python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/

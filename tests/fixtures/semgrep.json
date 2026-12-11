@@ -1,0 +1,433 @@
+{
+ "version": "1.189.0",
+ "results": [
+  {
+   "check_id": "javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+   "path": "lab/juice-shop-src/lib/insecurity.ts",
+   "start": {
+    "line": 54,
+    "col": 56,
+    "offset": 2738
+   },
+   "end": {
+    "line": 54,
+    "col": 66,
+    "offset": 2748
+   },
+   "extra": {
+    "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module).",
+    "metadata": {
+     "cwe": [
+      "CWE-798: Use of Hard-coded Credentials"
+     ],
+     "references": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+     ],
+     "owasp": [
+      "A07:2021 - Identification and Authentication Failures",
+      "A07:2025 - Authentication Failures"
+     ],
+     "asvs": {
+      "control_id": "3.5.2 Static API keys or secret",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x12-V3-Session-management.md#v35-token-based-session-management",
+      "section": "V3: Session Management Verification Requirements",
+      "version": "4"
+     },
+     "category": "security",
+     "technology": [
+      "jwt",
+      "javascript",
+      "secrets"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "HIGH",
+     "impact": "MEDIUM",
+     "confidence": "HIGH",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Hard-coded Secrets"
+     ],
+     "source": "https://semgrep.dev/r/javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+     "shortlink": "https://sg.run/4xN9"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "lab/juice-shop-src/routes/fileServer.ts",
+   "start": {
+    "line": 32,
+    "col": 20,
+    "offset": 1104
+   },
+   "end": {
+    "line": 32,
+    "col": 46,
+    "offset": 1130
+   },
+   "extra": {
+    "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.",
+    "metadata": {
+     "references": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+     ],
+     "technology": [
+      "express"
+     ],
+     "category": "security",
+     "cwe": [
+      "CWE-73: External Control of File Name or Path"
+     ],
+     "owasp": [
+      "A04:2021 - Insecure Design",
+      "A06:2025 - Insecure Design"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "HIGH",
+     "impact": "MEDIUM",
+     "confidence": "MEDIUM",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Path Traversal"
+     ],
+     "source": "https://semgrep.dev/r/javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+     "shortlink": "https://sg.run/7DJk"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "lab/juice-shop-src/routes/keyServer.ts",
+   "start": {
+    "line": 14,
+    "col": 20,
+    "offset": 410
+   },
+   "end": {
+    "line": 14,
+    "col": 57,
+    "offset": 447
+   },
+   "extra": {
+    "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.",
+    "metadata": {
+     "references": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+     ],
+     "technology": [
+      "express"
+     ],
+     "category": "security",
+     "cwe": [
+      "CWE-73: External Control of File Name or Path"
+     ],
+     "owasp": [
+      "A04:2021 - Insecure Design",
+      "A06:2025 - Insecure Design"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "HIGH",
+     "impact": "MEDIUM",
+     "confidence": "MEDIUM",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Path Traversal"
+     ],
+     "source": "https://semgrep.dev/r/javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+     "shortlink": "https://sg.run/7DJk"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "lab/juice-shop-src/routes/logfileServer.ts",
+   "start": {
+    "line": 14,
+    "col": 20,
+    "offset": 410
+   },
+   "end": {
+    "line": 14,
+    "col": 47,
+    "offset": 437
+   },
+   "extra": {
+    "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.",
+    "metadata": {
+     "references": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+     ],
+     "technology": [
+      "express"
+     ],
+     "category": "security",
+     "cwe": [
+      "CWE-73: External Control of File Name or Path"
+     ],
+     "owasp": [
+      "A04:2021 - Insecure Design",
+      "A06:2025 - Insecure Design"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "HIGH",
+     "impact": "MEDIUM",
+     "confidence": "MEDIUM",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Path Traversal"
+     ],
+     "source": "https://semgrep.dev/r/javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+     "shortlink": "https://sg.run/7DJk"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "lab/juice-shop-src/lib/accuracy.ts",
+   "lab/juice-shop-src/lib/antiCheat.ts",
+   "lab/juice-shop-src/lib/challengeUtils.ts",
+   "lab/juice-shop-src/lib/codingChallenges.ts",
+   "lab/juice-shop-src/lib/colors.ts",
+   "lab/juice-shop-src/lib/config.schema.ts",
+   "lab/juice-shop-src/lib/insecurity.ts",
+   "lab/juice-shop-src/lib/is-docker.ts",
+   "lab/juice-shop-src/lib/is-heroku.ts",
+   "lab/juice-shop-src/lib/is-windows.ts",
+   "lab/juice-shop-src/lib/logger.ts",
+   "lab/juice-shop-src/lib/noUpdate.ts",
+   "lab/juice-shop-src/lib/scripts/lintConfig.ts",
+   "lab/juice-shop-src/lib/startup/cleanupFtpFolder.ts",
+   "lab/juice-shop-src/lib/startup/customizeApplication.ts",
+   "lab/juice-shop-src/lib/startup/customizeEasterEgg.ts",
+   "lab/juice-shop-src/lib/startup/registerWebsocketEvents.ts",
+   "lab/juice-shop-src/lib/startup/restoreOverwrittenFilesWithOriginals.ts",
+   "lab/juice-shop-src/lib/startup/validateConfig.ts",
+   "lab/juice-shop-src/lib/startup/validateDependencies.ts",
+   "lab/juice-shop-src/lib/startup/validateDependenciesBasic.ts",
+   "lab/juice-shop-src/lib/startup/validatePreconditions.ts",
+   "lab/juice-shop-src/lib/terraformCustomization.ts",
+   "lab/juice-shop-src/lib/utils.ts",
+   "lab/juice-shop-src/lib/webhook.ts",
+   "lab/juice-shop-src/lib/xml.ts",
+   "lab/juice-shop-src/routes/2fa.ts",
+   "lab/juice-shop-src/routes/address.ts",
+   "lab/juice-shop-src/routes/angular.ts",
+   "lab/juice-shop-src/routes/appConfiguration.ts",
+   "lab/juice-shop-src/routes/appVersion.ts",
+   "lab/juice-shop-src/routes/authenticatedUsers.ts",
+   "lab/juice-shop-src/routes/b2bOrder.ts",
+   "lab/juice-shop-src/routes/basket.ts",
+   "lab/juice-shop-src/routes/basketItems.ts",
+   "lab/juice-shop-src/routes/captcha.ts",
+   "lab/juice-shop-src/routes/changePassword.ts",
+   "lab/juice-shop-src/routes/chat.ts",
+   "lab/juice-shop-src/routes/checkKeys.ts",
+   "lab/juice-shop-src/routes/continueCode.ts",
+   "lab/juice-shop-src/routes/countryMapping.ts",
+   "lab/juice-shop-src/routes/coupon.ts",
+   "lab/juice-shop-src/routes/createProductReviews.ts",
+   "lab/juice-shop-src/routes/currentUser.ts",
+   "lab/juice-shop-src/routes/dataErasure.ts",
+   "lab/juice-shop-src/routes/dataExport.ts",
+   "lab/juice-shop-src/routes/delivery.ts",
+   "lab/juice-shop-src/routes/deluxe.ts",
+   "lab/juice-shop-src/routes/easterEgg.ts",
+   "lab/juice-shop-src/routes/fileServer.ts",
+   "lab/juice-shop-src/routes/fileUpload.ts",
+   "lab/juice-shop-src/routes/imageCaptcha.ts",
+   "lab/juice-shop-src/routes/keyServer.ts",
+   "lab/juice-shop-src/routes/languages.ts",
+   "lab/juice-shop-src/routes/likeProductReviews.ts",
+   "lab/juice-shop-src/routes/logfileServer.ts",
+   "lab/juice-shop-src/routes/login.ts",
+   "lab/juice-shop-src/routes/memory.ts",
+   "lab/juice-shop-src/routes/metrics.ts",
+   "lab/juice-shop-src/routes/nftMint.ts",
+   "lab/juice-shop-src/routes/order.ts",
+   "lab/juice-shop-src/routes/orderHistory.ts",
+   "lab/juice-shop-src/routes/passkey.ts",
+   "lab/juice-shop-src/routes/payment.ts",
+   "lab/juice-shop-src/routes/premiumReward.ts",
+   "lab/juice-shop-src/routes/privacyPolicyProof.ts",
+   "lab/juice-shop-src/routes/profileImageFileUpload.ts",
+   "lab/juice-shop-src/routes/profileImageUrlUpload.ts",
+   "lab/juice-shop-src/routes/quarantineServer.ts",
+   "lab/juice-shop-src/routes/recycles.ts",
+   "lab/juice-shop-src/routes/redirect.ts",
+   "lab/juice-shop-src/routes/repeatNotification.ts",
+   "lab/juice-shop-src/routes/resetPassword.ts",
+   "lab/juice-shop-src/routes/restoreProgress.ts",
+   "lab/juice-shop-src/routes/saveLoginIp.ts",
+   "lab/juice-shop-src/routes/search.ts",
+   "lab/juice-shop-src/routes/securityQuestion.ts",
+   "lab/juice-shop-src/routes/showProductReviews.ts",
+   "lab/juice-shop-src/routes/tags.ts",
+   "lab/juice-shop-src/routes/trackOrder.ts",
+   "lab/juice-shop-src/routes/updateProductReviews.ts",
+   "lab/juice-shop-src/routes/updateUserProfile.ts",
+   "lab/juice-shop-src/routes/userProfile.ts",
+   "lab/juice-shop-src/routes/verify.ts",
+   "lab/juice-shop-src/routes/videoHandler.ts",
+   "lab/juice-shop-src/routes/vulnCodeFixes.ts",
+   "lab/juice-shop-src/routes/vulnCodeSnippet.ts",
+   "lab/juice-shop-src/routes/wallet.ts",
+   "lab/juice-shop-src/routes/web3Wallet.ts"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 0.37928104400634766,
+  "profiling_times": {
+   "config_time": 1.3452999591827393,
+   "core_time": 3.28342604637146,
+   "ignores_time": 0.001617431640625,
+   "total_time": 4.648838520050049
+  },
+  "parsing_time": {
+   "total_time": 3.44572377204895,
+   "per_file_time": {
+    "mean": 0.014538918869404852,
+    "std_dev": 0.0009782981122841358
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 16.01249361038208,
+   "per_file_time": {
+    "mean": 0.059971886181206295,
+    "std_dev": 0.026532455093241047
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 7.424946069717407,
+   "per_file_and_rule_time": {
+    "mean": 0.03132888637011563,
+    "std_dev": 0.0023211664281687647
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.4344182790060946,
+    "count_ratio": 0.08016877637130802
+   },
+   "very_slow_rules_on_files": [
+    {
+     "fpath": "lab/juice-shop-src/routes/chat.ts",
+     "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+     "time": 0.16158103942871094
+    },
+    {
+     "fpath": "lab/juice-shop-src/lib/insecurity.ts",
+     "rule_id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+     "time": 0.1640169620513916
+    },
+    {
+     "fpath": "lab/juice-shop-src/routes/passkey.ts",
+     "rule_id": "javascript.express.security.injection.raw-html-format.raw-html-format",
+     "time": 0.16443705558776855
+    },
+    {
+     "fpath": "lab/juice-shop-src/lib/utils.ts",
+     "rule_id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+     "time": 0.16658997535705566
+    },
+    {
+     "fpath": "lab/juice-shop-src/lib/startup/validatePreconditions.ts",
+     "rule_id": "javascript.express.security.injection.raw-html-format.raw-html-format",
+     "time": 0.17526912689208984
+    },
+    {
+     "fpath": "lab/juice-shop-src/routes/verify.ts",
+     "rule_id": "javascript.express.security.injection.raw-html-format.raw-html-format",
+     "time": 0.21290302276611328
+    },
+    {
+     "fpath": "lab/juice-shop-src/lib/config.schema.ts",
+     "rule_id": "javascript.express.security.injection.raw-html-format.raw-html-format",
+     "time": 0.21893811225891113
+    },
+    {
+     "fpath": "lab/juice-shop-src/routes/order.ts",
+     "rule_id": "javascript.express.security.injection.raw-html-format.raw-html-format",
+     "time": 0.23414993286132812
+    },
+    {
+     "fpath": "lab/juice-shop-src/routes/passkey.ts",
+     "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+     "time": 0.2451491355895996
+    },
+    {
+     "fpath": "lab/juice-shop-src/routes/metrics.ts",
+     "rule_id": "javascript.express.security.audit.express-ssrf.express-ssrf",
+     "time": 0.30291199684143066
+    }
+   ]
+  },
+  "tainting_time": {
+   "total_time": 2.8469417095184326,
+   "per_def_and_rule_time": {
+    "mean": 0.0030612276446434755,
+    "std_dev": 2.8458480537112256e-05
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 1.0,
+   "rules_selected_ratio": 0.038580931263858094,
+   "rules_matched_ratio": 0.038580931263858094
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 905992064
+ },
+ "engine_requested": "OSS",
+ "skipped_rules": [],
+ "profiling_results": []
+}
