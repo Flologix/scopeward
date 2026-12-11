@@ -36,7 +36,7 @@ Requirements: Python 3.11+, [uv](https://docs.astral.sh/uv/), Docker, and the sc
 [Trivy](https://trivy.dev).
 
 ```sh
-git clone https://github.com/<you>/scopeward && cd scopeward
+git clone https://github.com/FlologixAI/scopeward && cd scopeward
 uv sync
 
 # lab: OWASP ZAP (with its MCP add-on) + OWASP Juice Shop as a practice target
